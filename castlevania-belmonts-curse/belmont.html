@@ -751,6 +751,90 @@
         .content { width: 100%; }
         .chips { display: none; }
       }
+
+      /* ============================================================
+         BROKEN GRID — editorial offsets / overlaps / tilts layered
+         over the SotN theme. Data, tree menu and search unchanged.
+         ============================================================ */
+      html, body { overflow-x: clip; }
+
+      /* Category masthead breaks the column */
+      .cat-head { position: relative; margin-top: 36px; }
+      .cat-head h2 {
+        font-size: clamp(36px, 5.6vw, 58px); line-height: 1.02;
+        margin-left: -6px;
+        text-shadow: 3px 3px 0 #030336, 0 0 26px rgba(27, 27, 143, .85);
+      }
+      .cat-head p { margin-left: 13%; max-width: 600px; }
+      .cat-head::after {
+        content: ""; display: block; height: 3px; width: 72%;
+        margin-top: 18px;
+        background: linear-gradient(90deg, var(--gold) 0%, rgba(240, 212, 138, 0) 100%);
+        box-shadow: 0 4px 0 rgba(139, 150, 214, .45);
+      }
+
+      /* Toolbar shifted off-grid */
+      .content .toolbar { width: 95%; margin-left: auto; }
+
+      /* Sidebar tilted like a pasted menu card (desktop only) */
+      @media (min-width: 881px) {
+        .sidebar { transform: rotate(-.7deg) translateY(16px); transform-origin: top left; }
+        .tree-title { font-size: 15px; letter-spacing: .42em; }
+      }
+
+      /* Zone tables + cards alternate sides of the grid */
+      #list > section.zone, #list > article { position: relative; }
+      #list > section.zone:nth-of-type(odd),
+      #list > article:nth-of-type(odd) { margin-right: 7%; }
+      #list > section.zone:nth-of-type(even),
+      #list > article:nth-of-type(even) { margin-left: 7%; }
+      #list > section.zone:nth-of-type(3n+2) { margin-left: 3.5%; margin-right: 3.5%; }
+      #list > article:nth-of-type(3n) { transform: rotate(.35deg); }
+      #list > article:nth-of-type(3n+1) { transform: rotate(-.3deg); }
+
+      /* Zone title becomes a red tab overlapping the frame edge */
+      section.zone { padding-top: 26px; margin-top: 48px; }
+      .zone-head { border-bottom: none; margin-bottom: 10px; }
+      .zone-head h2 {
+        background: var(--red-grad); color: #fff;
+        border: 1.5px solid var(--line-bright); border-radius: 2px;
+        padding: 3px 16px 5px;
+        transform: rotate(-1.1deg) translate(-30px, -24px);
+        box-shadow: 4px 4px 0 rgba(3, 3, 54, .75);
+      }
+      .zone-head .zone-th { transform: translateY(-14px); }
+      .zone-head .zone-count { transform: translateY(-14px) rotate(1deg); }
+
+      /* Part heads break out to the left */
+      .part-head { margin-left: -3%; width: 103%; }
+      .part-head h2 { font-size: clamp(26px, 4.4vw, 38px); }
+
+      /* Gameplay panel + feature cards staggered */
+      #list > .gameplay { width: 94%; margin-left: auto; }
+      .gp-grid { grid-template-columns: 1.12fr .88fr; margin-bottom: 34px; }
+      .gp-card:nth-child(2) { transform: translateY(26px) rotate(.6deg); }
+      .gp-card:nth-child(3) { transform: translateY(-6px) rotate(-.4deg); }
+      .gp-card:nth-child(4) { transform: translateY(16px) rotate(-.6deg); }
+
+      .ending-note { margin-left: 9%; width: 91%; }
+      .tip-intro { margin-right: 9%; }
+
+      /* Phone/tablet: pull everything back into the column */
+      @media (max-width: 880px) {
+        .cat-head h2 { margin-left: 0; }
+        .cat-head p { margin-left: 0; }
+        .content .toolbar { width: 100%; }
+        #list > section.zone:nth-of-type(odd), #list > section.zone:nth-of-type(even),
+        #list > section.zone:nth-of-type(3n+2),
+        #list > article:nth-of-type(odd), #list > article:nth-of-type(even) { margin-left: 0; margin-right: 0; }
+        #list > article:nth-of-type(3n), #list > article:nth-of-type(3n+1) { transform: none; }
+        .zone-head h2 { transform: rotate(-1deg) translate(-10px, -20px); }
+        .part-head { margin-left: 0; width: 100%; }
+        #list > .gameplay { width: 100%; }
+        .gp-grid { grid-template-columns: 1fr; margin-bottom: 16px; }
+        .gp-card:nth-child(n) { transform: none; }
+        .ending-note, .tip-intro { margin-left: 0; margin-right: 0; width: auto; }
+      }
     </style>
   </head>
   <body>

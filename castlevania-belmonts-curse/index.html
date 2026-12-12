@@ -61,6 +61,42 @@
   .back a { color: var(--muted); font-size: 14px; text-decoration: none; letter-spacing: .04em; }
   .back a:hover { color: var(--accent); }
   @media (max-width: 720px) { .gp-grid { grid-template-columns: 1fr; } .gameplay { padding: 20px 18px; } }
+
+  /* ============================================================
+     BROKEN GRID — editorial offsets / overlaps / tilts layered
+     over the SotN theme. Content unchanged.
+     ============================================================ */
+  html, body { overflow-x: clip; }
+  .wrap { max-width: 980px; position: relative; }
+  header.masthead { text-align: left; }
+  .masthead-logo { margin: 0 0 0 -14px; width: min(540px, 90%); transform: rotate(-1.4deg); }
+  .masthead h1 {
+    font-size: clamp(42px, 9vw, 76px); line-height: 1.02;
+    margin: -26px 0 14px 9%; position: relative; z-index: 2;
+    text-shadow: 4px 4px 0 #02022a, 0 0 30px rgba(27, 27, 143, .9);
+  }
+  .masthead p.lede { margin-left: 19%; max-width: 600px; }
+  .masthead p.lede + p.lede { margin-left: 26%; }
+  .masthead .thanks { text-align: right; margin-right: 4%; transform: rotate(-.8deg); }
+  .masthead .rule { margin-left: 0; max-width: 66%; }
+  .enter { text-align: left; margin: 46px 0 0 30%; }
+  a.push-start { transform: rotate(-1.2deg); }
+  .back { text-align: right; margin-right: 2%; }
+  body::after {
+    content: "EST. 1499 · PARIS · NOTRE-DAME";
+    position: fixed; right: 16px; top: 50%;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    font-family: "Cinzel", serif; font-size: 13px; letter-spacing: .5em;
+    color: var(--accent); opacity: .38; pointer-events: none;
+  }
+  @media (max-width: 720px) {
+    .masthead-logo { margin-left: 0; }
+    .masthead h1 { margin-left: 4%; margin-top: -12px; }
+    .masthead p.lede, .masthead p.lede + p.lede { margin-left: 6%; }
+    .enter { margin-left: 12%; }
+    body::after { display: none; }
+  }
 </style>
 </head>
 <body>
